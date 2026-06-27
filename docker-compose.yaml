@@ -3,35 +3,14 @@ services:
     build: .
     container_name: qsv-encoder
     restart: unless-stopped
-    privileged: true
-    user: 0:0
     devices:
       # Intel QSV (ハードウェアエンコード) を有効にする設定
       - /dev/dri/renderD128:/dev/dri/renderD128
-      # - /dev/dri/card0:/dev/dri/card0
     group_add: # コンテナユーザーに /dev/dri へのアクセス権限を付与する
       # ホスト側の render または video グループのIDに変更してください
       # ls -ln /dev/dri/renderD128
       - "105"
-      # - "44"
     volumes:
       - ./watch:/watch
       - ./output:/output
       - ./processed:/processed
-    environment:
-      - LIBVA_DRIVER_NAME=iHD
-
-# services:
-#   qsv-encoder:
-#     build: .
-#     container_name: qsv-encoder
-#     restart: unless-stopped
-#     privileged: true # 追加: GPUデバイスへの完全なアクセス権を付与
-#     devices:
-#       - /dev/dri:/dev/dri
-#     volumes:
-#       - ./watch:/watch
-#       - ./output:/output
-#       - ./processed:/processed
-#     environment:
-#       - LIBVA_DRIVER_NAME=iHD # 追加: Intel Media Driverを明示的に指定
