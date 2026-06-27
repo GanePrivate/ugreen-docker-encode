@@ -15,8 +15,8 @@ services:
     devices:
       # Intel QSV (ハードウェアエンコード) を有効にする設定
       - /dev/dri/renderD128:/dev/dri/renderD128
-    group_add: # コンテナユーザーに /dev/dri へのアクセス権限を付与する
-      # ホスト側の render または video グループのIDに変更してください
+    group_add: # コンテナユーザーに /dev/dri/renderD128 へのアクセス権限を付与する
+      # ホスト側の render グループのIDに変更してください
       # ls -ln /dev/dri/renderD128
       - "105"
     volumes:
