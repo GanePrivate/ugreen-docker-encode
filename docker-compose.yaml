@@ -14,3 +14,10 @@ services:
       - ./watch:/watch
       - ./output:/output
       - ./processed:/processed
+    environment:
+      # 個別にffmpegのオプションを指定
+      - VIDEO_CODEC=hevc_qsv
+      - VIDEO_PRESET=slow
+      - LOOK_AHEAD=1
+      - AUDIO_CODEC=copy
+      # - EXTRA_OPTS=-b:v 5M # (例) ビットレートなど、その他のオプションを追加したい場合はここで指定
