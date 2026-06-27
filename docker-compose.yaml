@@ -3,6 +3,15 @@ services:
     build: .
     container_name: qsv-encoder
     restart: unless-stopped
+    read_only: true # ルートファイルシステムを読み取り専用に設定
+    cap_drop:
+      # 不要なLinuxケーパビリティ（特権）をすべて削除
+      - ALL
+    tmpfs:
+      # 読み取り専用化に伴い、システムやffmpegが必要とする一時書き込み領域をメモリ上に割り当て
+      - /tmp
+      - /run
+
     devices:
       # Intel QSV (ハードウェアエンコード) を有効にする設定
       - /dev/dri/renderD128:/dev/dri/renderD128
